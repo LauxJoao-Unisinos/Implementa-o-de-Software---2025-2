@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Adicionar Tarefa</h5>
+        <form method="POST" action="{{ url_for('tasks.index') }}">
+          <div class="mb-3">
+            <label for="descricao" class="form-label">Descrição</label>
+            <input type="text" id="descricao" name="descricao" class="form-control" placeholder="Ex.: Enviar relatório" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Tarefas</h5>
+        {% if tarefas %}
+          <ul class="list-group">
+            {% for t in tarefas %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{ t.descricao }}</span>
+                <span class="d-flex gap-2">
+                  <a href="{{ url_for('tasks.edit', tarefa_id=t.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                  <form method="POST" action="{{ url_for('tasks.delete', tarefa_id=t.id) }}" onsubmit="return confirm('Excluir esta tarefa?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                  </form>
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">Nenhuma tarefa cadastrada.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
